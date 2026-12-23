@@ -1,4 +1,4 @@
-# WRJ WebP Auto Converter
+# WJR WebP Auto Converter
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md)
 
@@ -47,12 +47,12 @@ As mensagens exibidas aos usuários estão em português do Brasil.
 
 ## Instalação
 
-1. Baixe o ZIP do código-fonte na [última versão](https://github.com/acacioojunior-maker/wrj-webp-auto-converter/releases/latest).
+1. Baixe o ZIP do código-fonte na [última versão](https://github.com/acacioojunior-maker/wjr-webp-auto-converter/releases/latest).
 2. No WordPress, acesse **Plugins → Adicionar novo → Enviar plugin**, instale e ative.
 
 Não é preciso configurar nada. Os novos uploads passam a ser processados; as imagens já existentes não são alteradas.
 
-> Por padrão, o arquivo original é **apagado** após a conversão. Para manter uma cópia, defina `WRJ_WEBP_DELETE_ORIGINAL` como `false`.
+> Por padrão, o arquivo original é **apagado** após a conversão. Para manter uma cópia, defina `WJR_WEBP_DELETE_ORIGINAL` como `false`.
 
 ## Configuração
 
@@ -60,21 +60,23 @@ Para mudar os padrões, defina qualquer uma destas constantes no `wp-config.php`
 
 | Constante | Padrão | Descrição |
 |---|---|---|
-| `WRJ_WEBP_MAX_UPLOAD_MB` | `1` | Peso máximo do upload, em MB |
-| `WRJ_WEBP_MAX_MEGAPIXELS_BOMB` | `25` | Resolução máxima aceita, em megapixels |
-| `WRJ_WEBP_SQUARE_TOLERANCE` | `0.02` | Tolerância para fotos quadradas (2%) |
-| `WRJ_WEBP_START_QUALITY` | `90` | Qualidade inicial |
-| `WRJ_WEBP_PRODUCT_MAX_MP` | `2.0` | Resolução máxima de produto, em megapixels |
-| `WRJ_WEBP_PRODUCT_MAX_KB` | `350` | Peso-alvo de produto, em KB |
-| `WRJ_WEBP_PRODUCT_MIN_QUALITY` | `80` | Qualidade mínima de produto |
-| `WRJ_WEBP_DEFAULT_MAX_KB` | `200` | Peso-alvo das imagens gerais, em KB |
-| `WRJ_WEBP_DEFAULT_MIN_QUALITY` | `60` | Qualidade mínima das imagens gerais |
-| `WRJ_WEBP_DELETE_ORIGINAL` | `true` | `false` move o original para `wp-content/wrj-originais-backup/` |
+| `WJR_WEBP_MAX_UPLOAD_MB` | `1` | Peso máximo do upload, em MB |
+| `WJR_WEBP_MAX_MEGAPIXELS_BOMB` | `25` | Resolução máxima aceita, em megapixels |
+| `WJR_WEBP_SQUARE_TOLERANCE` | `0.02` | Tolerância para fotos quadradas (2%) |
+| `WJR_WEBP_START_QUALITY` | `90` | Qualidade inicial |
+| `WJR_WEBP_PRODUCT_MAX_MP` | `2.0` | Resolução máxima de produto, em megapixels |
+| `WJR_WEBP_PRODUCT_MAX_KB` | `350` | Peso-alvo de produto, em KB |
+| `WJR_WEBP_PRODUCT_MIN_QUALITY` | `80` | Qualidade mínima de produto |
+| `WJR_WEBP_DEFAULT_MAX_KB` | `200` | Peso-alvo das imagens gerais, em KB |
+| `WJR_WEBP_DEFAULT_MIN_QUALITY` | `60` | Qualidade mínima das imagens gerais |
+| `WJR_WEBP_DELETE_ORIGINAL` | `true` | `false` move o original para `wp-content/wjr-originais-backup/` |
 
 ```php
-define( 'WRJ_WEBP_MAX_UPLOAD_MB', 2 );
-define( 'WRJ_WEBP_DELETE_ORIGINAL', false );
+define( 'WJR_WEBP_MAX_UPLOAD_MB', 2 );
+define( 'WJR_WEBP_DELETE_ORIGINAL', false );
 ```
+
+Até a versão 1.5.1, estas constantes usavam o prefixo `WRJ_WEBP_`. Os nomes antigos continuam funcionando, e uma pasta `wrj-originais-backup` já existente continua sendo usada.
 
 ## Limitações
 

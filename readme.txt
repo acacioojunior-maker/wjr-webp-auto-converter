@@ -1,10 +1,10 @@
-=== WRJ WebP Auto Converter ===
+=== WJR WebP Auto Converter ===
 Contributors: acacioojunior-maker
 Tags: webp, otimização de imagem, performance, woocommerce, upload
 Requires at least: 5.8
 Tested up to: 6.5
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Converte uploads JPG/PNG para WebP com regras por contexto e dá um "NÃO" claro
 
 == Description ==
 
-O **WRJ WebP Auto Converter** é uma cerca de proteção (guard-rail), não um editor de imagens. Ele garante que cada upload entre no site já otimizado em WebP, no tamanho e na proporção corretos para o seu contexto — sem que o operador precise entender de design.
+O **WJR WebP Auto Converter** é uma cerca de proteção (guard-rail), não um editor de imagens. Ele garante que cada upload entre no site já otimizado em WebP, no tamanho e na proporção corretos para o seu contexto — sem que o operador precise entender de design.
 
 Ele **nunca** altera a estética da foto: não remove fundo, não recorta, não mexe em cor, brilho ou enquadramento. Se a imagem foge do padrão, ele **recusa o upload com uma mensagem clara** e pede o ajuste na origem.
 
@@ -61,7 +61,7 @@ Não. **MB** mede o peso do arquivo; **MP (megapixels)** mede a resolução. Um 
 O plugin foi pensado para o fluxo **manual** de upload, onde o WordPress informa o `post_id` do produto. Em importações automatizadas esse contexto pode não estar disponível; nesses casos a imagem é tratada pelo perfil padrão.
 
 = O original é perdido? =
-Por padrão sim (`WRJ_WEBP_DELETE_ORIGINAL = true`). Defina como `false` para mover o original a uma pasta de backup protegida em `wp-content/wrj-originais-backup/`.
+Por padrão sim (`WJR_WEBP_DELETE_ORIGINAL = true`). Defina como `false` para mover o original a uma pasta de backup protegida em `wp-content/wjr-originais-backup/`.
 
 == Configuration ==
 
@@ -69,27 +69,31 @@ Todos os limites podem ser sobrescritos definindo as constantes no `wp-config.ph
 
 `
 // Entrada (os "NÃO" para o operador)
-define( 'WRJ_WEBP_MAX_UPLOAD_MB',        1 );    // Peso máximo do upload (MB)
-define( 'WRJ_WEBP_MAX_MEGAPIXELS_BOMB',  25 );   // Fusível anti-bomba (MP)
-define( 'WRJ_WEBP_SQUARE_TOLERANCE',     0.02 ); // Tolerância para "quadrada" (2%)
+define( 'WJR_WEBP_MAX_UPLOAD_MB',        1 );    // Peso máximo do upload (MB)
+define( 'WJR_WEBP_MAX_MEGAPIXELS_BOMB',  25 );   // Fusível anti-bomba (MP)
+define( 'WJR_WEBP_SQUARE_TOLERANCE',     0.02 ); // Tolerância para "quadrada" (2%)
 
 // Compressão
-define( 'WRJ_WEBP_START_QUALITY',        90 );   // Qualidade inicial
+define( 'WJR_WEBP_START_QUALITY',        90 );   // Qualidade inicial
 
 // Perfil Produto
-define( 'WRJ_WEBP_PRODUCT_MAX_MP',       2.0 );  // ~1400x1400
-define( 'WRJ_WEBP_PRODUCT_MAX_KB',       350 );
-define( 'WRJ_WEBP_PRODUCT_MIN_QUALITY',  80 );
+define( 'WJR_WEBP_PRODUCT_MAX_MP',       2.0 );  // ~1400x1400
+define( 'WJR_WEBP_PRODUCT_MAX_KB',       350 );
+define( 'WJR_WEBP_PRODUCT_MIN_QUALITY',  80 );
 
 // Perfil Padrão
-define( 'WRJ_WEBP_DEFAULT_MAX_KB',       200 );
-define( 'WRJ_WEBP_DEFAULT_MIN_QUALITY',  60 );
+define( 'WJR_WEBP_DEFAULT_MAX_KB',       200 );
+define( 'WJR_WEBP_DEFAULT_MIN_QUALITY',  60 );
 
 // Gestão do original
-define( 'WRJ_WEBP_DELETE_ORIGINAL',      true ); // false = move para backup
+define( 'WJR_WEBP_DELETE_ORIGINAL',      true ); // false = move para backup
 `
 
 == Changelog ==
+
+= 1.5.2 =
+* Corrige o nome da marca de "WRJ" para "WJR".
+* As constantes passam a usar o prefixo `WJR_WEBP_`. As antigas (`WRJ_WEBP_`) continuam funcionando, assim como a pasta `wrj-originais-backup`, se já existir.
 
 = 1.5.1 =
 * Adicionados os campos "Requires at least" (WP 5.8) e "Requires PHP" (7.4) ao cabeçalho do plugin, para que os requisitos apareçam no instalador do WordPress.
