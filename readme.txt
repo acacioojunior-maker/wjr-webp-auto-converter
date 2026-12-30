@@ -4,7 +4,7 @@ Tags: webp, otimização de imagem, performance, woocommerce, upload
 Requires at least: 5.8
 Tested up to: 6.5
 Requires PHP: 7.4
-Stable tag: 1.5.2
+Stable tag: 1.6.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ Ele **nunca** altera a estética da foto: não remove fundo, não recorta, não 
     * **Produto** (`post_type = product`): máx. **2 MP** (~1400×1400), alvo **~350 KB**, qualidade 90→80, **obrigatoriamente quadrada (1:1)**.
     * **Logotipo/identidade** (nome contém `logo`, `marca`, `brand`, `icon`, `avatar`, `favicon`, `identidade`): máx. 800 px, alvo 120 KB.
     * **Padrão** (posts, páginas, mídia geral): máx. 1200 px, alvo 200 KB.
-* **Limite de peso de upload** (padrão **1 MB**) com mensagem clara ao operador.
+* **Limite de peso de upload** (padrão **5 MB**) com mensagem clara ao operador.
 * **Fusível anti-bomba de descompressão** — recusa imagens de resolução absurda (padrão **25 MP**) lendo apenas o cabeçalho, antes de carregar o arquivo na memória.
 * **Bloqueio de produto não-quadrado** com tolerância de 2%, para manter a apresentação padronizada do catálogo.
 * **Compressão com economia de memória** via output buffering (sem I/O extra em disco).
@@ -51,10 +51,10 @@ Não. Ele só converte o formato, ajusta resolução/peso e corrige rotação EX
 = Por que minha foto de produto foi recusada? =
 Fotos de produto precisam ser **quadradas (1:1)**, com até 2% de tolerância. Ajuste a largura e a altura para o mesmo valor (ex.: 1400×1400) e reenvie.
 
-= Por que existe um limite de 1 MB se o plugin já comprime? =
-O limite de 1 MB é o "NÃO" visível para o operador, evitando arquivos pesados desnecessários. A conversão para WebP reduz ainda mais o peso final.
+= Por que existe um limite de 5 MB se o plugin já comprime? =
+O limite de 5 MB é o "NÃO" visível para o operador, evitando arquivos pesados desnecessários. A conversão para WebP reduz ainda mais o peso final.
 
-= O que é o fusível de 25 MP? Não é o mesmo que o 1 MB? =
+= O que é o fusível de 25 MP? Não é o mesmo que o limite de MB? =
 Não. **MB** mede o peso do arquivo; **MP (megapixels)** mede a resolução. Um arquivo leve (ex.: 400 KB) pode ter resolução gigante (ex.: 16000×16000 = 256 MP) e estourar a memória do servidor ao ser aberto. O fusível de 25 MP bloqueia esse caso lendo apenas o cabeçalho, sem carregar a imagem.
 
 = Funciona com importação em massa (CSV/API)? =
@@ -69,7 +69,7 @@ Todos os limites podem ser sobrescritos definindo as constantes no `wp-config.ph
 
 `
 // Entrada (os "NÃO" para o operador)
-define( 'WJR_WEBP_MAX_UPLOAD_MB',        1 );    // Peso máximo do upload (MB)
+define( 'WJR_WEBP_MAX_UPLOAD_MB',        5 );    // Peso máximo do upload (MB)
 define( 'WJR_WEBP_MAX_MEGAPIXELS_BOMB',  25 );   // Fusível anti-bomba (MP)
 define( 'WJR_WEBP_SQUARE_TOLERANCE',     0.02 ); // Tolerância para "quadrada" (2%)
 
@@ -90,6 +90,10 @@ define( 'WJR_WEBP_DELETE_ORIGINAL',      true ); // false = move para backup
 `
 
 == Changelog ==
+
+= 1.6.0 =
+* Limite de upload padrão aumentado de 1 MB para 5 MB. Continua ajustável com `WJR_WEBP_MAX_UPLOAD_MB` no `wp-config.php`.
+* A mensagem de recusa passa a mostrar limites com casas decimais (ex.: 2,5 MB) em vez de arredondar para inteiro.
 
 = 1.5.2 =
 * Corrige o nome da marca de "WRJ" para "WJR".
@@ -120,6 +124,9 @@ define( 'WJR_WEBP_DELETE_ORIGINAL',      true ); // false = move para backup
 * Fusível de 25 MP e backup do original.
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+O limite de upload padrão passa de 1 MB para 5 MB. Confira se o PHP do site aceita arquivos desse tamanho (`upload_max_filesize` e `post_max_size`). Quem definiu `WJR_WEBP_MAX_UPLOAD_MB` no `wp-config.php` mantém o próprio valor.
 
 = 1.3.0 =
 Limite de upload agora é 1 MB e fotos de produto precisam ser quadradas. Revise seu fluxo de catálogo antes de atualizar.

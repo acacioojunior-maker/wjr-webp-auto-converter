@@ -10,7 +10,7 @@ It was built for WooCommerce stores whose product photos are uploaded by people 
 
 - **Automatic conversion** of JPG and PNG uploads to WebP
 - **Context-aware rules** for products, logos and general images
-- **Upload weight limit** of 1 MB by default
+- **Upload weight limit** of 5 MB by default
 - **Square product photos**: other proportions are refused, with a 2% tolerance
 - **Decompression bomb protection**: images above 25 megapixels are refused by reading only the file header, before the image is loaded into memory
 - **EXIF orientation fix** for photos that would appear sideways
@@ -60,7 +60,7 @@ To change the defaults, define any of these constants in `wp-config.php`, before
 
 | Constant | Default | Description |
 |---|---|---|
-| `WJR_WEBP_MAX_UPLOAD_MB` | `1` | Maximum upload weight, in MB |
+| `WJR_WEBP_MAX_UPLOAD_MB` | `5` | Maximum upload weight, in MB |
 | `WJR_WEBP_MAX_MEGAPIXELS_BOMB` | `25` | Maximum resolution accepted, in megapixels |
 | `WJR_WEBP_SQUARE_TOLERANCE` | `0.02` | Tolerance for square photos (2%) |
 | `WJR_WEBP_START_QUALITY` | `90` | Initial quality |
@@ -72,7 +72,7 @@ To change the defaults, define any of these constants in `wp-config.php`, before
 | `WJR_WEBP_DELETE_ORIGINAL` | `true` | `false` moves the original to `wp-content/wjr-originais-backup/` |
 
 ```php
-define( 'WJR_WEBP_MAX_UPLOAD_MB', 2 );
+define( 'WJR_WEBP_MAX_UPLOAD_MB', 8 );
 define( 'WJR_WEBP_DELETE_ORIGINAL', false );
 ```
 
