@@ -10,7 +10,7 @@ Fue creado para tiendas WooCommerce en las que las fotos de producto las suben p
 
 - **Conversión automática** de imágenes JPG y PNG a WebP
 - **Reglas según el contexto** para productos, logotipos e imágenes generales
-- **Límite de peso por subida**, de 1 MB de forma predeterminada
+- **Límite de peso por subida**, de 5 MB de forma predeterminada
 - **Fotos de producto cuadradas**: se rechazan otras proporciones, con una tolerancia del 2 %
 - **Protección contra bombas de descompresión**: las imágenes de más de 25 megapíxeles se rechazan leyendo solo la cabecera del archivo, antes de cargar la imagen en memoria
 - **Corrección de la orientación EXIF** de fotos que aparecerían giradas
@@ -60,7 +60,7 @@ Para cambiar los valores predeterminados, defina cualquiera de estas constantes 
 
 | Constante | Valor | Descripción |
 |---|---|---|
-| `WJR_WEBP_MAX_UPLOAD_MB` | `1` | Peso máximo de la subida, en MB |
+| `WJR_WEBP_MAX_UPLOAD_MB` | `5` | Peso máximo de la subida, en MB |
 | `WJR_WEBP_MAX_MEGAPIXELS_BOMB` | `25` | Resolución máxima aceptada, en megapíxeles |
 | `WJR_WEBP_SQUARE_TOLERANCE` | `0.02` | Tolerancia para fotos cuadradas (2 %) |
 | `WJR_WEBP_START_QUALITY` | `90` | Calidad inicial |
@@ -72,7 +72,7 @@ Para cambiar los valores predeterminados, defina cualquiera de estas constantes 
 | `WJR_WEBP_DELETE_ORIGINAL` | `true` | `false` mueve el original a `wp-content/wjr-originais-backup/` |
 
 ```php
-define( 'WJR_WEBP_MAX_UPLOAD_MB', 2 );
+define( 'WJR_WEBP_MAX_UPLOAD_MB', 8 );
 define( 'WJR_WEBP_DELETE_ORIGINAL', false );
 ```
 

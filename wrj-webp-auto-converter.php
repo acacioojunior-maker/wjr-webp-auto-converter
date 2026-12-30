@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WJR WebP Auto Converter
  * Description: Converte uploads JPG/PNG para WebP com inteligência de contexto. Produtos: 2 MP, quadrados, leves e nítidos para público exigente. Protege contra bombas de descompressão e dá "NÃO" claro ao operador.
- * Version:           1.5.2
+ * Version:           1.6.0
  * Author:            WJR
  * Requires at least: 5.8
  * Requires PHP:      7.4
@@ -47,7 +47,7 @@ function wjr_webp_define($name, $default) {
 }
 
 // Limites de ENTRADA (os "NÃO" para o operador)
-wjr_webp_define('MAX_UPLOAD_MB', 1); // Peso máximo do arquivo enviado (MB)
+wjr_webp_define('MAX_UPLOAD_MB', 5); // Peso máximo do arquivo enviado (MB)
 wjr_webp_define('MAX_MEGAPIXELS_BOMB', 25); // Fusível anti-bomba (resolução máx em MP)
 wjr_webp_define('SQUARE_TOLERANCE', 0.02); // Tolerância p/ considerar "quadrada" (2%)
 
@@ -149,12 +149,20 @@ function wjr_webp_resolve_profile($filename) {
 
 /* ----------------------------------------------------------------------------
  * VALIDAÇÃO DE ENTRADA (todos os "NÃO" juntos, antes de processar)
- *   1) Peso > 1 MB
+ *   1) Peso acima de WJR_WEBP_MAX_UPLOAD_MB (padrão 5 MB)
  *   2) Resolução insana (bomba de descompressão)
  *   3) Produto não-quadrado
  * ------------------------------------------------------------------------- */
 
 add_filter('wp_handle_upload_prefilter', 'wjr_webp_validate_upload');
+
+// Mostra o limite sem casas decimais inúteis: 5 -> "5", 2.5 -> "2,5".
+function wjr_webp_format_mb($mb) {
+    $mb = (float) $mb;
+    return floor($mb) == $mb
+        ? number_format_i18n($mb)
+        : number_format_i18n($mb, 1);
+}
 
 function wjr_webp_validate_upload($file) {
     if (!empty($file['error'])) {
@@ -172,10 +180,10 @@ function wjr_webp_validate_upload($file) {
     $max_bytes = WJR_WEBP_MAX_UPLOAD_MB * 1024 * 1024;
     if (!empty($file['size']) && $file['size'] > $max_bytes) {
         $file['error'] = sprintf(
-            'A imagem "%s" tem %s e ultrapassa o limite de %d MB. Reduza o tamanho antes de enviar.',
+            'A imagem "%s" tem %s e ultrapassa o limite de %s MB. Reduza o tamanho antes de enviar.',
             $nome,
             size_format($file['size'], 1),
-            WJR_WEBP_MAX_UPLOAD_MB
+            wjr_webp_format_mb(WJR_WEBP_MAX_UPLOAD_MB)
         );
         return $file;
     }
